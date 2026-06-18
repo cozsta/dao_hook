@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Ключи · коротко · даос/тантра/тибет на языке тела</title>
+<style>
+:root{
+  --bg:#fbf8f2; --bg2:#f3eee3; --fg:#23201a; --fg2:#544c3e; --mut:#8a8071;
+  --acc:#a8682a; --acc2:#c98a3e; --line:#e7ded0; --key:#fef6e6; --keyline:#e9c987;
+  --sheet:#fffdf8; --shadow:0 8px 30px rgba(60,40,10,.16);
+  --maxw:42rem;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#15130f; --bg2:#1d1a14; --fg:#ece5d8; --fg2:#b6ac99; --mut:#8c8473;
+  --acc:#e0a85a; --acc2:#f0bd74; --line:#2e281f; --key:#221c11; --keyline:#5a4827;
+  --sheet:#1c1812; --shadow:0 10px 34px rgba(0,0,0,.5);
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font:400 17.5px/1.78 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-wrap:break-word;word-break:normal;
+}
+:lang(zh) body, body:lang(zh){line-height:1.92;letter-spacing:.01em}
+
+/* ---------- progress + header ---------- */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+  background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .08s linear}
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:.5rem;
+  padding:max(.55rem,env(safe-area-inset-top)) .9rem .55rem;
+  background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(1.4) blur(10px);
+  border-bottom:1px solid var(--line)}
+.menu-btn{appearance:none;border:1px solid var(--line);background:var(--bg2);color:var(--fg);
+  width:40px;height:40px;border-radius:11px;font-size:1.15rem;line-height:1;cursor:pointer;
+  display:grid;place-items:center;flex:0 0 auto}
+.menu-btn:active{transform:scale(.94)}
+.brand{flex:1 1 auto;font-weight:700;font-size:.98rem;letter-spacing:.02em;color:var(--fg);
+  text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{color:var(--mut);font-weight:500}
+.langs{display:flex;gap:.15rem;flex:0 0 auto;background:var(--bg2);border:1px solid var(--line);
+  border-radius:11px;padding:3px}
+.langs a{font-size:.8rem;font-weight:600;color:var(--fg2);text-decoration:none;
+  padding:.28rem .5rem;border-radius:8px;line-height:1}
+.langs a.on{background:var(--acc);color:#fff}
+
+/* ---------- drawer (TOC) ---------- */
+.scrim{position:fixed;inset:0;background:rgba(20,12,0,.42);opacity:0;visibility:hidden;
+  transition:opacity .25s;z-index:55}
+.scrim.show{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:min(82vw,20rem);z-index:56;
+  background:var(--sheet);border-right:1px solid var(--line);box-shadow:var(--shadow);
+  transform:translateX(-102%);transition:transform .28s cubic-bezier(.22,.61,.36,1);
+  overflow-y:auto;padding:1rem 0 2rem;overscroll-behavior:contain}
+.drawer.show{transform:none}
+.drawer h2{margin:.2rem 1.1rem .6rem;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--mut);font-weight:700;border:0;padding:0}
+#TOC ul{list-style:none;margin:0;padding:0}
+#TOC li{margin:0}
+#TOC a{display:block;padding:.6rem 1.1rem;color:var(--fg2);text-decoration:none;font-size:.94rem;
+  line-height:1.35;border-left:3px solid transparent}
+#TOC a:active{background:var(--bg2)}
+#TOC a.active{color:var(--acc);border-left-color:var(--acc);background:var(--key);font-weight:600}
+
+/* ---------- main / typography ---------- */
+main{max-width:var(--maxw);margin:0 auto;padding:1.4rem 1.15rem 5rem}
+main>h1:first-child{font-size:1.7rem;line-height:1.25;letter-spacing:-.015em;margin:.6rem 0 .4rem;font-weight:800}
+h2{font-size:1.32rem;line-height:1.3;font-weight:750;letter-spacing:-.01em;
+  margin:2.9rem 0 .7rem;padding-top:1.6rem;border-top:1px solid var(--line);scroll-margin-top:64px}
+h3{font-size:1.06rem;font-weight:700;color:var(--acc);margin:1.7rem 0 .35rem;letter-spacing:.005em;scroll-margin-top:64px}
+p{margin:.78rem 0}
+a{color:var(--acc);text-decoration:underline;text-decoration-thickness:.5px;text-underline-offset:2px}
+strong{font-weight:680;color:var(--fg)}
+em{font-style:italic;color:var(--fg2)}
+hr{border:0;border-top:1px solid var(--line);margin:2.4rem 0}
+ul,ol{padding-left:1.25rem;margin:.7rem 0}
+li{margin:.34rem 0}
+blockquote{margin:1.1rem 0;padding:.5rem 0 .5rem 1.05rem;border-left:3px solid var(--acc2);
+  color:var(--fg2);font-style:italic}
+code{background:var(--bg2);padding:.1em .38em;border-radius:6px;font-size:.9em;
+  font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace}
+
+/* ---------- KEY callout: first paragraph after each chapter h2 ---------- */
+h2 + p{position:relative;margin:1rem 0 1.3rem;padding:1rem 1.05rem 1rem 1.05rem;
+  background:var(--key);border:1px solid var(--keyline);border-radius:14px;
+  font-size:1.02rem;line-height:1.7}
+h2 + p::before{content:"🔑";position:absolute;top:-.72rem;left:.85rem;background:var(--bg);
+  padding:0 .35rem;font-size:.95rem}
+h2 + p strong:first-child{color:var(--acc);font-weight:720}
+
+/* intro "keys up front" list (after the first hr in front matter) */
+main>ul li strong{color:var(--acc)}
+
+/* ---------- footnotes ---------- */
+.footnote-ref{text-decoration:none;font-weight:700;color:var(--acc);
+  font-size:.72em;padding:0 .12em;vertical-align:super;line-height:0}
+.footnote-ref:hover{color:var(--acc2)}
+section.footnotes,.footnotes{margin-top:3.4rem;padding-top:1.2rem;border-top:2px solid var(--line);
+  font-size:.84rem;line-height:1.6;color:var(--fg2)}
+.footnotes h2{font-size:1rem;border:0;padding:0;margin:0 0 .6rem}
+.footnotes ol{padding-left:1.3rem}
+.footnotes li{margin:.45rem 0;overflow-wrap:anywhere}
+.footnotes a{color:var(--mut)}
+
+/* ---------- footnote bottom-sheet ---------- */
+#fnsheet{position:fixed;left:0;right:0;bottom:0;z-index:70;transform:translateY(110%);
+  transition:transform .26s cubic-bezier(.22,.61,.36,1);
+  background:var(--sheet);border-top:1px solid var(--line);
+  border-radius:18px 18px 0 0;box-shadow:var(--shadow);
+  padding:1.1rem 1.2rem calc(1.4rem + env(safe-area-inset-bottom));
+  max-height:60vh;overflow-y:auto}
+#fnsheet.show{transform:none}
+#fnsheet .grip{width:44px;height:5px;border-radius:99px;background:var(--line);margin:-.3rem auto .7rem;cursor:pointer}
+#fnsheet .fnhead{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.5rem}
+#fnsheet .lbl{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:700}
+.fnclose{appearance:none;border:1px solid var(--line);background:var(--bg2);color:var(--fg);
+  width:36px;height:36px;border-radius:10px;font-size:1.05rem;line-height:1;cursor:pointer;
+  display:grid;place-items:center;flex:0 0 auto}
+.fnclose:active{transform:scale(.92)}
+#fnsheet .body{font-size:.92rem;line-height:1.6;color:var(--fg)}
+#fnsheet .body a{color:var(--acc);word-break:break-all}
+
+/* ---------- back to top ---------- */
+.totop{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:40;
+  width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--sheet);
+  color:var(--acc);font-size:1.25rem;cursor:pointer;box-shadow:var(--shadow);
+  opacity:0;visibility:hidden;transition:opacity .2s,transform .2s;display:grid;place-items:center}
+.totop.show{opacity:1;visibility:visible}
+.totop:active{transform:scale(.9)}
+
+/* ---------- desktop ---------- */
+@media (min-width:1040px){
+  body{font-size:18.5px}
+  .menu-btn{display:none}
+  main{margin-left:20rem;max-width:44rem}
+  main>h1:first-child{font-size:2.1rem}
+  h2{font-size:1.5rem}
+  .drawer{transform:none;box-shadow:none;width:19rem;border-right:1px solid var(--line);
+    background:var(--bg)}
+  .drawer h2{margin-top:.6rem}
+  .scrim{display:none}
+  .topbar{padding-left:20.9rem}
+}
+@media (min-width:1040px) and (prefers-color-scheme:dark){.drawer{background:var(--bg)}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="目录 / Contents">☰</button>
+  <a class="brand" href="index.html">钥匙 · KEYS <small>· Ключи</small></a>
+  <nav class="langs" id="langs">
+    <a href="hook_zh.html" data-l="hook_zh">中文</a>
+    <a href="hook_en.html" data-l="hook_en">EN</a>
+    <a href="hook_ru.html" data-l="hook_ru">RU</a>
+  </nav>
+</header>
+
+<aside class="drawer" id="drawer">
+  <h2>目录 · Contents</h2>
+  <nav id="TOC"><ul>
+<li><a href="#ключи-коротко" id="toc-ключи-коротко">Ключи · коротко</a>
+<ul>
+<li><a
+href="#ци-это-не-энергия.-это-пять-процессов-которые-ты-принимаешь-за-один."
+id="toc-ци-это-не-энергия.-это-пять-процессов-которые-ты-принимаешь-за-один.">«Ци»
+— это не энергия. Это пять процессов, которые ты принимаешь за
+один.</a></li>
+<li><a
+href="#один-вдох-в-минуту-меняет-твоё-состояние-сильнее-любой-мантры."
+id="toc-один-вдох-в-минуту-меняет-твоё-состояние-сильнее-любой-мантры.">Один
+вдох в минуту меняет твоё состояние сильнее любой мантры.</a></li>
+<li><a href="#забыть-себя-это-выключить-одну-сеть-мозга.-её-уже-нашли."
+id="toc-забыть-себя-это-выключить-одну-сеть-мозга.-её-уже-нашли.">«Забыть
+себя» — это выключить одну сеть мозга. Её уже нашли.</a></li>
+<li><a
+href="#оргазм-и-эякуляция-две-разные-машины.-на-этом-стоит-вся-традиция."
+id="toc-оргазм-и-эякуляция-две-разные-машины.-на-этом-стоит-вся-традиция.">Оргазм
+и эякуляция — две разные машины. На этом стоит вся традиция.</a></li>
+<li><a
+href="#у-женщины-всё-устроено-иначе-и-это-самое-недооценённое-место."
+id="toc-у-женщины-всё-устроено-иначе-и-это-самое-недооценённое-место.">У
+женщины всё устроено иначе — и это самое недооценённое место.</a></li>
+<li><a
+href="#тантрический-союз-это-не-слияние-душ.-это-настройка-двух-нервных-систем."
+id="toc-тантрический-союз-это-не-слияние-душ.-это-настройка-двух-нервных-систем.">Тантрический
+«союз» — это не слияние душ. Это настройка двух нервных систем.</a></li>
+<li><a
+href="#монахи-высушивают-мокрую-простыню-теплом-из-живота.-это-навык-а-не-чудо."
+id="toc-монахи-высушивают-мокрую-простыню-теплом-из-живота.-это-навык-а-не-чудо.">Монахи
+высушивают мокрую простыню теплом из живота. Это навык, а не
+чудо.</a></li>
+<li><a
+href="#три-традиции-независимо-прочертили-одну-линию-по-позвоночнику-и-отметили-те-же-три-затыка."
+id="toc-три-традиции-независимо-прочертили-одну-линию-по-позвоночнику-и-отметили-те-же-три-затыка.">Три
+традиции независимо прочертили одну линию по позвоночнику — и отметили
+те же три «затыка».</a></li>
+<li><a
+href="#циркуляция-энергии-по-спине-это-три-обычные-вещи-происходящие-разом."
+id="toc-циркуляция-энергии-по-спине-это-три-обычные-вещи-происходящие-разом.">«Циркуляция
+энергии по спине» — это три обычные вещи, происходящие разом.</a></li>
+<li><a
+href="#воздержание-не-качает-тестостерон.-и-это-самая-честная-часть."
+id="toc-воздержание-не-качает-тестостерон.-и-это-самая-честная-часть.">Воздержание
+НЕ «качает» тестостерон. И это — самая честная часть.</a></li>
+<li><a
+href="#子時-час-цзы-не-магия-часов.-это-первый-блок-глубокого-сна."
+id="toc-子時-час-цзы-не-магия-часов.-это-первый-блок-глубокого-сна.">子時,
+«час Цзы» — не магия часов. Это первый блок глубокого сна.</a></li>
+<li><a
+href="#осознанный-сон-не-выход-души-а-наполовину-включённый-мозг."
+id="toc-осознанный-сон-не-выход-души-а-наполовину-включённый-мозг.">Осознанный
+сон — не выход души, а наполовину включённый мозг.</a></li>
+<li><a href="#всё-сворачивается-в-одно-правило."
+id="toc-всё-сворачивается-в-одно-правило.">Всё сворачивается в одно
+правило.</a></li>
+</ul></li>
+</ul></nav>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<main>
+<h1 id="ключи-коротко">Ключи · коротко</h1>
+<p><em>То, что даосы, тантрики и тибетцы зашифровали в символах — на
+языке тела и измеримой физиологии. Без мистики и без купюр. Это короткая
+версия: двенадцать ключей. За каждым в полной версии — механизм по
+шагам, мужская и женская линия, и источник на каждое
+утверждение.</em></p>
+<p>Три традиции — даосская внутренняя алхимия (內丹 <em>нэйдань</em>),
+индийская тантра, тибетская ваджраяна — веками описывали одно и то же и
+одним и тем же способом: символами, потому что других слов не было. Это
+<strong>не теология о душе</strong>. Это руководства по нервной системе,
+написанные людьми, у которых единственным прибором была собственная
+внимательность, повёрнутая внутрь. Современная нейронаука — это вторая
+копия той же карты, нарисованная приборами. Ниже — ключи. Каждый
+отпирает одну «тайну» и сводит её к тому, что можно проверить на
+себе.</p>
+<h2
+id="ци-это-не-энергия.-это-пять-процессов-которые-ты-принимаешь-за-один.">«Ци»
+— это не энергия. Это пять процессов, которые ты принимаешь за
+один.</h2>
+<p>Ци, прана, тибетское <em>лунг</em> — не субстанция и не флюид. Это
+одно ощущение, которым практик называет пять телесных процессов, идущих
+разом: интероцепцию (чувство себя изнутри — сигналы от внутренних
+органов), тонус вегетатики (баланс «газ/тормоз» нервной системы),
+местный кровоток, напряжение глубоких мышц и фокус внимания, который
+усиливает любой сигнал, на который наведён. Сложи пять — получишь «ци».
+Ничего мистического; и при этом ничего выдуманного.</p>
+<p><em>В полной версии — каждый из пяти по отдельности, и какой именно
+ты тренируешь, когда «ведёшь ци».</em></p>
+<h2
+id="один-вдох-в-минуту-меняет-твоё-состояние-сильнее-любой-мантры.">Один
+вдох в минуту меняет твоё состояние сильнее любой мантры.</h2>
+<p>Точнее — шесть медленных циклов в минуту, с выдохом длиннее вдоха.
+Это не поэтический «сбор энергии». Это прямой механический руль
+блуждающего нерва (вагуса — главного «тормоза» тела, который замедляет
+сердце и гасит стресс). На этой частоте сердце и сосуды входят в
+резонанс, а тормозящий тонус поднимается за минуты — не за месяцы. То,
+что традиция называла «питанием ци дыханием», измеряется датчиком на
+пальце.</p>
+<h2
+id="забыть-себя-это-выключить-одну-сеть-мозга.-её-уже-нашли.">«Забыть
+себя» — это выключить одну сеть мозга. Её уже нашли.</h2>
+<p>坐忘 <em>цзован</em>, «сидеть и забывать»; 吾喪我 «я похоронил своё
+„я“» — звучит как мистический выход из тела. На деле это измеримое
+затихание одной конкретной сети мозга (её называют сетью пассивного
+режима — той, что весь день крутит историю про тебя: планы, обиды, «а
+что подумают»). Тише сеть — тише «я». Не душа уходит из тела; просто
+замолкает рассказчик.</p>
+<h2
+id="оргазм-и-эякуляция-две-разные-машины.-на-этом-стоит-вся-традиция.">Оргазм
+и эякуляция — две разные машины. На этом стоит вся традиция.</h2>
+<p>Вот ключ, который отпирает всё «сбережение семени»: оргазм и
+семяизвержение — <strong>не одно событие, а два отдельных
+механизма</strong>. Один — рефлекс выброса на уровне поясницы; другой —
+вспышка удовольствия в мозге. Их можно расцепить: научиться запускать
+второй, не запуская первый. «Берегут семя» не из суеверия — берегут
+реальный нейроэндокринный резерв (гормоны, чувствительность к дофамину),
+а не мифическую жидкость.</p>
+<p><em>В полной версии — по шагам, как именно тренируется это
+расцепление, и почему после него нет «провала» и сонливости.</em></p>
+<h2 id="у-женщины-всё-устроено-иначе-и-это-самое-недооценённое-место.">У
+женщины всё устроено иначе — и это самое недооценённое место.</h2>
+<p>«Удержание» для женщины — не «не выпускать»: выпускать нечего. У неё
+другое преимущество. Часть её оргазма идёт по нерву (блуждающему),
+который <strong>обходит спинной мозг</strong> и входит прямо в ствол
+мозга, — поэтому даже женщины с травмой позвоночника сохраняют
+способность к нему. И у неё нет встроенного «отключения» после пика, как
+у мужчины. Поэтому её работа — не дамба, а умение <strong>длить,
+распределять по телу и повторять</strong>. Традиции это знали и строили
+женскую практику зеркально мужской.</p>
+<h2
+id="тантрический-союз-это-не-слияние-душ.-это-настройка-двух-нервных-систем.">Тантрический
+«союз» — это не слияние душ. Это настройка двух нервных систем.</h2>
+<p>Два человека в комнате — не две закрытые машины. Их сердца, дыхание и
+лица молча передают друг другу настройку: один успокаивается — второй
+подтягивается за ним (это называют со-регуляцией). Парная практика — это
+научиться быть тем, кто <strong>задаёт спокойный тон</strong>, а не
+заражается чужой тревогой. Тантрический «союз» — глубочайшая форма этой
+со-настройки, пропущенная через секс: и тогда секс перестаёт быть
+разрядкой и становится совместной настройкой двух тел.</p>
+<h2
+id="монахи-высушивают-мокрую-простыню-теплом-из-живота.-это-навык-а-не-чудо.">Монахи
+высушивают мокрую простыню теплом из живота. Это навык, а не чудо.</h2>
+<p>Туммо (тибетское «внутреннее тепло»): тексты описывают, как
+тренированный практик поднимает температуру тела из низа живота, пока не
+высушит на себе мокрую ткань на морозе. Это измеряли в лаборатории — и
+оно работает. Рецепт прозаичен: напряжение глубоких мышц корпуса +
+особое дыхание + удержанный образ тепла, вместе → реальный,
+регистрируемый подъём температуры кожи. Учимая способность, а не
+магия.</p>
+<h2
+id="три-традиции-независимо-прочертили-одну-линию-по-позвоночнику-и-отметили-те-же-три-затыка.">Три
+традиции независимо прочертили одну линию по позвоночнику — и отметили
+те же три «затыка».</h2>
+<p>Даосы, индийцы и тибетцы по отдельности нарисовали один и тот же путь
+вверх по оси тела и пометили одни и те же три места как «трудно пройти».
+Самое трезвое объяснение — не общий тайный источник, а то, что все трое
+<strong>нащупали одну анатомию</strong>: спинной мозг, цепочку
+вегетативных нервных узлов вдоль него и переход в череп. Разные слова,
+разные века — одно тело под рукой.</p>
+<h2
+id="циркуляция-энергии-по-спине-это-три-обычные-вещи-происходящие-разом.">«Циркуляция
+энергии по спине» — это три обычные вещи, происходящие разом.</h2>
+<p>小周天 «малый небесный круг» звучит эзотерично. Внутри — три
+измеримых процесса одновременно: медленное дыхание, волна расслабления в
+глубоких мышцах вдоль позвоночника и луч внимания, который
+«подсвечивает» тело по ходу движения вверх. Сложи три — и субъективно
+это ощущается как «ток, идущий по спине». Никто ничего не выдумывал —
+это честный отчёт о том, что чувствуешь, когда делаешь три вещи
+вместе.</p>
+<h2
+id="воздержание-не-качает-тестостерон.-и-это-самая-честная-часть.">Воздержание
+НЕ «качает» тестостерон. И это — самая честная часть.</h2>
+<p>Анти-мистификация работает и против «своих». Нет надёжных данных, что
+несемяизвержение надолго поднимает тестостерон; знаменитый «пик на
+седьмой день» держится на одной слабой работе. Настоящий резерв строят
+сон, нагрузка, холод и еда — и традиции, если читать их внимательно,
+говорили ровно это, а не «копи и получишь сверхсилу». Ключи не продают
+сказку — в этом и смысл.</p>
+<h2
+id="子時-час-цзы-не-магия-часов.-это-первый-блок-глубокого-сна.">子時,
+«час Цзы» — не магия часов. Это первый блок глубокого сна.</h2>
+<p>Даосская привязка практики к полуночи сводится к простому факту:
+самый большой ночной выброс гормона роста и самая глубокая ночная
+«промывка» мозга случаются в <strong>первом</strong> блоке глубокого
+сна. Вся таинственная инструкция = ложись рано, не ешь поздно, береги
+этот первый провал. Никакой магии настенных часов — только физиология
+сна.</p>
+<h2
+id="осознанный-сон-не-выход-души-а-наполовину-включённый-мозг.">Осознанный
+сон — не выход души, а наполовину включённый мозг.</h2>
+<p>Йога сновидений и «осознанные сны» — это обычный быстрый сон (фаза,
+где мы видим сновидения), в котором «зона самоконтроля» мозга, на ночь
+обычно приглушённая, частично включается обратно. Поэтому понимаешь, что
+спишь, — а сон продолжает идти. Тибетцы веками тренировали этот навык
+как практику; сейчас его ловят на приборах.</p>
+<h2 id="всё-сворачивается-в-одно-правило.">Всё сворачивается в одно
+правило.</h2>
+<p>Дыхание → сидение → проход по позвоночнику → сон и тайминг → беречь
+резерв → делать это с другим человеком. И одно правило поверх всего:
+<strong>строить медленно, в меру своей опоры</strong>. Традиции не зря
+встроили предупреждения — форсаж этой работы может не открыть, а
+сломать; современная психиатрия описала ровно те срывы, о которых
+предупреждали тексты. Это не было суеверием — это было клиническое
+наблюдение на старом языке.</p>
+<hr />
+<p>Это были ключи — короткие. За каждым в <strong>полной
+версии</strong>: тот же механизм по шагам, мужская и женская линия без
+купюр, кросс-традиционные параллели целиком — и источник на каждое
+утверждение (всё подтверждено реальными исследованиями PubMed, с честной
+пометкой, где доказательств много, а где пока одно маленькое).</p>
+<p>→ <strong><a href="https://cozsta.github.io/dao_keys/ru.html">Открыть
+полную версию</a></strong></p>
+</main>
+
+<button class="totop" id="toTop" aria-label="Back to top">↑</button>
+
+<div id="fnsheet" role="dialog" aria-label="reference" aria-modal="true">
+  <div class="grip" id="fngrip"></div>
+  <div class="fnhead">
+    <div class="lbl" id="fnlbl">Reference</div>
+    <button class="fnclose" id="fnClose" aria-label="Close">✕</button>
+  </div>
+  <div class="body" id="fnbody"></div>
+</div>
+
+<script>
+(function(){
+  var drawer=document.getElementById('drawer'),scrim=document.getElementById('scrim'),
+      menuBtn=document.getElementById('menuBtn'),toTop=document.getElementById('toTop'),
+      progress=document.getElementById('progress'),sheet=document.getElementById('fnsheet'),
+      fnbody=document.getElementById('fnbody'),fnlbl=document.getElementById('fnlbl'),
+      fnClose=document.getElementById('fnClose'),fngrip=document.getElementById('fngrip');
+  function openD(){if(drawer){drawer.classList.add('show');scrim.classList.add('show');}}
+  function closeD(){if(drawer){drawer.classList.remove('show');scrim.classList.remove('show');}}
+  if(menuBtn)menuBtn.onclick=openD; if(scrim)scrim.onclick=function(){closeD();closeSheet();};
+
+  // mark active language tab
+  var page=(location.pathname.split('/').pop()||'zh.html').replace('.html','')||'zh';
+  document.querySelectorAll('#langs a').forEach(function(a){if(a.dataset.l===page)a.classList.add('on');});
+
+  // TOC: close drawer on click (mobile)
+  if(drawer)drawer.addEventListener('click',function(e){if(e.target.tagName==='A'&&window.innerWidth<1040)closeD();});
+
+  // scroll progress + back-to-top + active toc
+  var heads=[].slice.call(document.querySelectorAll('main h2'));
+  var tocLinks=[].slice.call(document.querySelectorAll('#TOC a'));
+  function onScroll(){
+    var h=document.documentElement,st=h.scrollTop||document.body.scrollTop,
+        sh=(h.scrollHeight-h.clientHeight)||1;
+    progress.style.width=(st/sh*100)+'%';
+    toTop.classList.toggle('show',st>600);
+    // active section
+    var cur=null;
+    for(var i=0;i<heads.length;i++){if(heads[i].getBoundingClientRect().top<120)cur=heads[i];}
+    if(cur){var id=cur.id;tocLinks.forEach(function(a){
+      a.classList.toggle('active',a.getAttribute('href')==='#'+id);});}
+  }
+  document.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  toTop.onclick=function(){window.scrollTo({top:0,behavior:'smooth'});};
+
+  // footnote bottom-sheet
+  function openSheet(){sheet.classList.add('show');if(scrim)scrim.classList.add('show');}
+  function closeSheet(){sheet.classList.remove('show');
+    if(scrim&&(!drawer||!drawer.classList.contains('show')))scrim.classList.remove('show');}
+  document.querySelectorAll('a.footnote-ref').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var id=a.getAttribute('href');if(!id||id[0]!=='#')return;
+      var li=document.querySelector(id);if(!li)return;
+      e.preventDefault();e.stopPropagation();
+      fnbody.innerHTML=li.innerHTML.replace(/<a[^>]*class="footnote-back"[^>]*>[\s\S]*?<\/a>/g,'');
+      if(fnlbl)fnlbl.textContent='Reference · '+id.replace('#fn','');
+      openSheet();
+    });
+  });
+  if(fnClose)fnClose.onclick=closeSheet;
+  if(fngrip)fngrip.onclick=closeSheet;
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet();});
+  // outside-click closes (desktop, where scrim is hidden; opening tap is stopPropagation'd)
+  document.addEventListener('click',function(e){
+    if(!sheet.classList.contains('show'))return;
+    if(sheet.contains(e.target))return;
+    if(e.target.closest&&e.target.closest('a.footnote-ref'))return;
+    closeSheet();
+  });
+  // swipe-down to close sheet
+  var sy=0;sheet.addEventListener('touchstart',function(e){sy=e.touches[0].clientY;},{passive:true});
+  sheet.addEventListener('touchmove',function(e){if(e.touches[0].clientY-sy>60)closeSheet();},{passive:true});
+})();
+</script>
+</body>
+</html>
